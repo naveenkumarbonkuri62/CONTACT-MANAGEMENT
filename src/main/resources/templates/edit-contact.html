@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Contact</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="form-container">
+
+    <h2>Edit Contact</h2>
+
+    <form th:action="@{/update}"
+          th:object="${contact}"
+          method="post">
+
+        <input type="hidden"
+               th:field="*{id}">
+
+        <label>Name</label>
+
+        <input type="text"
+               th:field="*{name}"
+               required>
+
+        <label>Email</label>
+
+        <input type="email"
+               th:field="*{email}"
+               required>
+
+        <label>Phone</label>
+
+        <input type="text"
+               th:field="*{phone}"
+               required>
+
+        <label>Address</label>
+
+        <textarea th:field="*{address}"
+                  rows="4"></textarea>
+
+        <button type="submit">
+            Update Contact
+        </button>
+
+    </form>
+
+    <a href="/" class="back-link">
+        ← Back to Contacts
+    </a>
+
+</div>
+
+</body>
+</html>

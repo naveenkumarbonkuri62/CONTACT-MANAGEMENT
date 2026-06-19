@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Contact</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="form-container">
+
+    <h2>Add New Contact</h2>
+
+    <form th:action="@{/save}"
+          th:object="${contact}"
+          method="post">
+
+        <label>Name</label>
+
+        <input type="text"
+               th:field="*{name}"
+               placeholder="Enter Name"
+               required>
+
+        <label>Email</label>
+
+        <input type="email"
+               th:field="*{email}"
+               placeholder="Enter Email"
+               required>
+
+        <label>Phone</label>
+
+        <input type="text"
+               th:field="*{phone}"
+               placeholder="Enter Phone Number"
+               required>
+
+        <label>Address</label>
+
+        <textarea th:field="*{address}"
+                  rows="4"
+                  placeholder="Enter Address"></textarea>
+
+        <button type="submit">
+            Save Contact
+        </button>
+
+    </form>
+
+    <a href="/" class="back-link">
+        ← Back to Contacts
+    </a>
+
+</div>
+
+</body>
+</html>

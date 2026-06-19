@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Contact Management System</h1>
+
+    <!-- Search Form -->
+    <form action="/" method="get" class="search-form">
+
+        <input type="text"
+               name="keyword"
+               placeholder="Search by name..."
+               th:value="${keyword}">
+
+        <button type="submit">
+            Search
+        </button>
+
+    </form>
+
+    <div class="top-actions">
+        <a href="/add" class="btn">
+            Add Contact
+        </a>
+    </div>
+
+    <table>
+
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Address</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:if="${#lists.isEmpty(contacts)}">
+            <td colspan="6">No Contacts Found</td>
+        </tr>
+
+        <tr th:each="contact : ${contacts}">
+
+            <td th:text="${contact.id}"></td>
+
+            <td th:text="${contact.name}"></td>
+
+            <td th:text="${contact.email}"></td>
+
+            <td th:text="${contact.phone}"></td>
+
+            <td th:text="${contact.address}"></td>
+
+            <td>
+
+                <a th:href="@{/edit/{id}(id=${contact.id})}"
+                   class="edit-btn">
+                    Edit
+                </a>
+
+                <a th:href="@{/delete/{id}(id=${contact.id})}"
+                   class="delete-btn"
+                   onclick="return confirm('Are you sure you want to delete this contact?')">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <!-- Pagination -->
+
+    <div class="pagination"
+         th:if="${totalPages > 0}">
+
+        <a th:if="${currentPage > 1}"
+           th:href="@{/(page=${currentPage-1},keyword=${keyword})}">
+            Previous
+        </a>
+
+        <span th:each="i : ${#numbers.sequence(1,totalPages)}">
+
+            <a th:text="${i}"
+               th:href="@{/(page=${i},keyword=${keyword})}"
+               th:classappend="${i == currentPage} ? ' active-page'">
+            </a>
+
+        </span>
+
+        <a th:if="${currentPage < totalPages}"
+           th:href="@{/(page=${currentPage+1},keyword=${keyword})}">
+            Next
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
